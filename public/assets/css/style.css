@@ -902,3 +902,296 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+.trick-detail-hero {
+    padding: 22px 28px;
+}
+
+.back-link {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--accent-pink);
+}
+
+.trick-detail-hero .eyebrow-text {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+.trick-detail-hero .subtitle-text {
+    color: var(--text-dark);
+    font-size: 0.84rem;
+    margin-top: 6px;
+}
+
+.hero-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent-pink-soft);
+    color: var(--text-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 9px 36px;
+    border-radius: var(--radius-sm);
+}
+
+.trick-overview-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.trick-detail-media {
+    background-color: #ffffff;
+    border-radius: var(--radius-sm);
+    padding: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 290px;
+}
+
+.trick-detail-media img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+}
+
+.trick-about-card h2,
+.tutorials-card h2,
+.tips-card h2 {
+    text-align: left;
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.trick-description {
+    margin-bottom: 20px;
+}
+
+.trick-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.spec-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.spec-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.trick-progress-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progress-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.progress-pill {
+    background-color: var(--accent-pink-soft);
+    color: var(--text-dark);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.progress-pill:hover,
+.progress-pill.active {
+    border-color: var(--accent-pink);
+    transform: translateY(-1px);
+}
+
+.progress-caption {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.trick-guides-grid {
+    display: grid;
+    grid-template-columns: 1.28fr 0.72fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.tutorials-scroll-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 12px;
+}
+
+.tutorials-scroll-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tutorials-scroll-list::-webkit-scrollbar-track {
+    background: rgba(14, 22, 61, 0.08);
+    border-radius: 999px;
+}
+
+.tutorials-scroll-list::-webkit-scrollbar-thumb {
+    background: rgba(14, 22, 61, 0.35);
+    border-radius: 999px;
+}
+
+.tutorial-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tutorial-number {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-primary);
+    color: var(--text-light);
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tutorial-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.85rem;
+}
+
+.tutorial-info strong {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.tutorial-info a {
+    color: var(--text-muted);
+    word-break: break-all;
+}
+
+.tutorial-info a:hover {
+    color: var(--accent-pink);
+    text-decoration: underline;
+}
+
+.tips-subheading {
+    margin-top: 20px;
+}
+
+.tips-list {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.86rem;
+    color: var(--text-dark);
+}
+
+.explore-more-section {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 32px;
+    align-items: stretch;
+    padding-top: 8px;
+}
+
+.explore-more-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    color: var(--text-light);
+}
+
+.explore-eyebrow {
+    color: var(--accent-pink);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.explore-more-intro h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 12px;
+}
+
+.explore-desc {
+    font-size: 0.88rem;
+    color: rgba(244, 246, 252, 0.85);
+    max-width: 360px;
+}
+
+.explore-back-link {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-light);
+    transition: color 0.2s ease;
+}
+
+.explore-back-link:hover {
+    color: var(--accent-pink);
+}
+
+.explore-more-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+@media (max-width: 960px) {
+    .trick-overview-grid,
+    .trick-guides-grid,
+    .explore-more-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .progress-pills,
+    .explore-more-cards {
+        grid-template-columns: 1fr;
+    }
+}
