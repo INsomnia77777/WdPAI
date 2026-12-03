@@ -7,13 +7,13 @@
         <p class="subtitle-text">Meet your people</p>
     </div>
     <figure class="hero-graphic">
-        <img src="/assets/images/skate-logo.svg" alt="BladeCrew inline skate illustration">
+        <img src="/assets/images/skate-logo.png" alt="BladeCrew inline skate illustration">
     </figure>
 </section>
 
 <section class="split-section">
     <figure class="media-placeholder">
-        <img src="/assets/images/home-community.jpg" alt="Inline skating community">
+        <img src="/assets/images/home-community.png" alt="Inline skating community">
     </figure>
 
     <article class="info-card">

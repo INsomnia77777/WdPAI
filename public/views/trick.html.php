@@ -1,84 +1,94 @@
 <?php require_once __DIR__ . '/layout/header.php'; ?>
 
-<section class="detail-header-card">
-    <div class="detail-header-info">
+<?php
+$trickName = $name ?? ($trick['name'] ?? 'Cross');
+$trickDiscipline = $discipline ?? ($trick['discipline'] ?? 'Slalom');
+$trickDifficulty = $difficulty ?? ($trick['difficulty'] ?? 'Beginner');
+$trickTagline = $tagline ?? 'Build your slalom foundations, one cone at a time.';
+$trickDescription = $description ?? 'Cross is a forward slalom move: your skates cross and uncross as you weave around a line of cones.';
+$trickStatus = $status ?? 'Mastered';
+
+$tutorials = $recommendedTutorials ?? [
+    ['number' => '01', 'title' => 'Title - author', 'url' => 'https://www.youtube.com/watch=example'],
+    ['number' => '02', 'title' => 'Title - author', 'url' => 'https://www.youtube.com/watch=example'],
+    ['number' => '03', 'title' => 'Title - author', 'url' => 'https://www.youtube.com/watch=example'],
+    ['number' => '04', 'title' => 'Title - author', 'url' => 'https://www.youtube.com/watch=example'],
+];
+
+$relatedTricks = [
+    ['id' => 2, 'discipline' => 'SLALOM', 'difficulty' => 'Intermediate', 'name' => 'Powerslide', 'status' => 'Learning', 'statusClass' => 'status-learning'],
+    ['id' => 3, 'discipline' => 'SLALOM', 'difficulty' => 'Intermediate', 'name' => 'Soul grind', 'status' => 'Unlearned', 'statusClass' => 'status-unlearned'],
+];
+?>
+
+<section class="hero-card trick-detail-hero">
+    <div class="hero-text">
         <a href="/tricks" class="back-link">← Back to tricks</a>
-        <p class="eyebrow-text"><?= htmlspecialchars($discipline ?? 'SLALOM') ?> / <?= htmlspecialchars($difficulty ?? 'BEGINNER') ?></p>
-        <h1><?= htmlspecialchars($name ?? 'Cross') ?></h1>
-        <p class="subtitle-text">Build your slalom foundations, one cone at a time.</p>
+        <p class="eyebrow-text"><?= htmlspecialchars(strtoupper($trickDiscipline . ' / ' . $trickDifficulty)) ?></p>
+        <h1><?= htmlspecialchars($trickName) ?></h1>
+        <p class="subtitle-text"><?= htmlspecialchars($trickTagline) ?></p>
     </div>
-    <div class="detail-header-status">
-        <span class="badge-mastered">✓ Mastered</span>
+    <div class="hero-status-box">
+        <span class="hero-status-badge">✓ <?= htmlspecialchars($trickStatus) ?></span>
     </div>
 </section>
 
-<section class="detail-main-grid">
-    <figure class="trick-media-placeholder">
-        <img src="/assets/images/tricks/cross-preview.jpg" alt="<?= htmlspecialchars($name ?? 'Cross') ?> demonstration">
-    </figure>
+<section class="trick-overview-grid">
+    <div class="trick-detail-media">
+        <img src="/assets/images/home-community.png" alt="<?= htmlspecialchars($trickName) ?>">
+    </div>
 
-    <article class="info-card">
+    <article class="info-card trick-about-card">
         <h2>About this trick</h2>
-        <p>
-            Cross is a forward slalom move: your skates cross and uncross as you weave around a line of cones.
-        </p>
+        <p class="trick-description"><?= htmlspecialchars($trickDescription) ?></p>
 
-        <dl class="trick-specs">
-            <div>
-                <dt>DISCIPLINE</dt>
-                <dd><?= htmlspecialchars($discipline ?? 'Slalom') ?></dd>
+        <div class="trick-specs">
+            <div class="spec-item">
+                <span class="spec-label">DISCIPLINE</span>
+                <strong class="spec-value"><?= htmlspecialchars(ucfirst(strtolower($trickDiscipline))) ?></strong>
             </div>
-            <div>
-                <dt>DIFFICULTY</dt>
-                <dd><?= htmlspecialchars($difficulty ?? 'Beginner') ?></dd>
+            <div class="spec-item">
+                <span class="spec-label">DIFFICULTY</span>
+                <strong class="spec-value"><?= htmlspecialchars(ucfirst(strtolower($trickDifficulty))) ?></strong>
             </div>
-        </dl>
+        </div>
 
-        <div class="progress-selector">
-            <span class="label">MY PROGRESS</span>
-            <div class="progress-buttons">
-                <button type="button" class="progress-btn">Unlearned</button>
-                <button type="button" class="progress-btn">Learning</button>
-                <button type="button" class="progress-btn active">Mastered</button>
+        <div class="trick-progress-block">
+            <span class="spec-label">MY PROGRESS</span>
+            <div class="progress-pills" role="group" aria-label="Trick mastery status">
+                <button type="button" class="progress-pill">Unlearned</button>
+                <button type="button" class="progress-pill">Learning</button>
+                <button type="button" class="progress-pill">Learning</button>
+                <button type="button" class="progress-pill active">Mastered</button>
             </div>
-            <p class="status-note">You have this trick in your repertoire.</p>
+            <p class="progress-caption">You have this trick in your repertoire.</p>
         </div>
     </article>
 </section>
 
-<section class="detail-secondary-grid">
-    <article class="info-card">
+<section class="trick-guides-grid">
+    <article class="info-card tutorials-card">
         <h2>Recommended tutorials:</h2>
-        <ol class="tutorials-list">
-            <li>
-                <span class="tutorial-index">01</span>
-                <div class="tutorial-details">
-                    <strong>Title - author</strong>
-                    <a href="https://www.youtube.com/watch?v=example" target="_blank" rel="noopener">https://www.youtube.com/watch?v=example</a>
+        <div class="tutorials-scroll-list">
+            <?php foreach ($tutorials as $tutorial): ?>
+                <div class="tutorial-item">
+                    <span class="tutorial-number"><?= htmlspecialchars($tutorial['number']) ?></span>
+                    <div class="tutorial-info">
+                        <strong><?= htmlspecialchars($tutorial['title']) ?></strong>
+                        <a href="<?= htmlspecialchars($tutorial['url']) ?>" target="_blank" rel="noopener noreferrer">
+                            <?= htmlspecialchars($tutorial['url']) ?>
+                        </a>
+                    </div>
                 </div>
-            </li>
-            <li>
-                <span class="tutorial-index">02</span>
-                <div class="tutorial-details">
-                    <strong>Title - author</strong>
-                    <a href="https://www.youtube.com/watch?v=example" target="_blank" rel="noopener">https://www.youtube.com/watch?v=example</a>
-                </div>
-            </li>
-            <li>
-                <span class="tutorial-index">03</span>
-                <div class="tutorial-details">
-                    <strong>Title - author</strong>
-                    <a href="https://www.youtube.com/watch?v=example" target="_blank" rel="noopener">https://www.youtube.com/watch?v=example</a>
-                </div>
-            </li>
-        </ol>
+            <?php endforeach; ?>
+        </div>
     </article>
 
-    <article class="info-card">
+    <article class="info-card tips-card">
         <h2>Before you start</h2>
         <p>Feel comfortable gliding forward, turning and stopping before trying the cone line.</p>
 
-        <h2>Keep in mind</h2>
+        <h2 class="tips-subheading">Keep in mind</h2>
         <ul class="tips-list">
             <li>Look ahead, not down at your skates.</li>
             <li>Keep your knees soft and your upper body calm.</li>
@@ -88,50 +98,46 @@
     </article>
 </section>
 
-<section class="related-tricks-section">
-    <div class="related-intro">
-        <p class="eyebrow-text">Keep rolling</p>
-        <h2>Explore more tricks</h2>
-        <p>Find your next challenge in the trick dictionary and keep building your own skating repertoire.</p>
-        <a href="/tricks" class="back-link">← Browse all tricks</a>
+<section class="explore-more-section">
+    <div class="explore-more-intro">
+        <div>
+            <p class="explore-eyebrow">Keep rolling</p>
+            <h2>Explore more tricks</h2>
+            <p class="explore-desc">Find your next challenge in the trick dictionary and keep building your own skating repertoire.</p>
+        </div>
+        <a href="/tricks" class="explore-back-link">← Browse all tricks</a>
     </div>
 
-    <div class="related-cards">
-        <article class="trick-card">
-            <figure class="card-thumbnail">
-                <img src="/assets/images/tricks/powerslide.jpg" alt="Powerslide trick">
-                <button type="button" class="bookmark-btn" aria-label="Save trick">🔖</button>
-            </figure>
-            <div class="card-body">
-                <div class="card-meta">
-                    <span class="tag-discipline">FREERIDE</span>
-                    <span class="tag-difficulty">Intermediate</span>
+    <div class="explore-more-cards">
+        <?php foreach ($relatedTricks as $item): ?>
+            <article class="trick-card">
+                <div class="trick-card-media">
+                    <button type="button" class="bookmark-btn" aria-label="Bookmark <?= htmlspecialchars($item['name']) ?>">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </button>
+                    <a href="/tricks/<?= (int) $item['id'] ?>" class="trick-image-link">
+                        <img src="/assets/images/home-community.png" alt="<?= htmlspecialchars($item['name']) ?>">
+                    </a>
                 </div>
-                <h3><a href="/tricks/2">Powerslide</a></h3>
-                <div class="card-footer">
-                    <span class="status-pill status-learning">Learning</span>
-                    <span class="expand-arrow">⌄</span>
+                <div class="trick-card-body">
+                    <div class="trick-meta">
+                        <span class="trick-discipline"><?= htmlspecialchars($item['discipline']) ?></span>
+                        <span class="trick-difficulty"><?= htmlspecialchars($item['difficulty']) ?></span>
+                    </div>
+                    <h3 class="trick-title">
+                        <a href="/tricks/<?= (int) $item['id'] ?>"><?= htmlspecialchars($item['name']) ?></a>
+                    </h3>
+                    <div class="trick-card-footer">
+                        <span class="status-badge <?= htmlspecialchars($item['statusClass']) ?>">
+                            ✓ <?= htmlspecialchars($item['status']) ?>
+                        </span>
+                        <a href="/tricks/<?= (int) $item['id'] ?>" class="card-expand-link" aria-label="View details">⌄</a>
+                    </div>
                 </div>
-            </div>
-        </article>
-
-        <article class="trick-card">
-            <figure class="card-thumbnail">
-                <img src="/assets/images/tricks/soul-grind.jpg" alt="Soul grind trick">
-                <button type="button" class="bookmark-btn" aria-label="Save trick">🔖</button>
-            </figure>
-            <div class="card-body">
-                <div class="card-meta">
-                    <span class="tag-discipline">AGGRESSIVE</span>
-                    <span class="tag-difficulty">Intermediate</span>
-                </div>
-                <h3><a href="/tricks/3">Soul grind</a></h3>
-                <div class="card-footer">
-                    <span class="status-pill status-unlearned">Unlearned</span>
-                    <span class="expand-arrow">⌄</span>
-                </div>
-            </div>
-        </article>
+            </article>
+        <?php endforeach; ?>
     </div>
 </section>
 
