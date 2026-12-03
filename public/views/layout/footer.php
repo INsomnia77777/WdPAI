@@ -1,10 +1,8 @@
 </main>
-
     <footer class="main-footer">
-        <div class="footer-banner-bg">
-            <img src="/assets/images/footer-banner.jpg" alt="" class="banner-img">
+        <div class="footer-banner-bg" aria-hidden="true">
+            <img src="/assets/images/banner-pink.jpg" alt="" class="banner-img">
         </div>
-
         <div class="footer-container">
             <div class="footer-sponsors">
                 <img src="/assets/images/sponsors/powerslide.png" alt="Powerslide" class="sponsor-logo">
@@ -14,13 +12,12 @@
             <address class="footer-contact">
                 <p>e-mail: <a href="mailto:przyklad@gmail.com">przyklad@gmail.com</a></p>
                 <p>tel.: <a href="tel:+12123456789">+12 123-456-789</a></p>
-                <p>ig: @przyklad</p>
+                <p>ig: <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">@przyklad</a></p>
             </address>
 
-            <div class="footer-ad-badge">
-                <span>AD</span>
-            </div>
+            <div class="footer-ad-badge" aria-label="Advertisement placeholder">AD</div>
         </div>
     </footer>
+    <script src="/assets/js/theme.js" defer></script>
 </body>
 </html>
