@@ -1,15 +1,12 @@
-<!doctype html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle) ?></title>
-</head>
-<body>
-    <main>
-        <h1>404</h1>
-        <p>Taka strona nie istnieje.</p>
-        <a href="/">Wróć na stronę główną</a>
-    </main>
-</body>
-</html>
+<?php require_once __DIR__ . '/layout/header.php'; ?>
+
+<section class="hero-card">
+    <div class="hero-text">
+        <p class="eyebrow-text">Error 404</p>
+        <h1>Page not found</h1>
+        <p class="subtitle-text">The page you are looking for does not exist.</p>
+        <a href="/" class="back-link">← Back to Homepage</a>
+    </div>
+</section>
+
+<?php require_once __DIR__ . '/layout/footer.php'; ?>

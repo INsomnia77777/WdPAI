@@ -12,6 +12,8 @@ $routing = new Routing();
 $routing->get('/', DefaultController::class, 'index');
 $routing->get('/tricks', TrickController::class, 'index');
 $routing->get('/tricks/{id}', TrickController::class, 'show');
+$routing->get('/spotfinder', DefaultController::class, 'spotfinder');
+$routing->get('/groups', DefaultController::class, 'groups');
 
 $routeFound = $routing->dispatch(
     $_SERVER['REQUEST_METHOD'],
@@ -19,6 +21,5 @@ $routeFound = $routing->dispatch(
 );
 
 if (!$routeFound) {
-    http_response_code(404);
     (new DefaultController())->notFound();
 }
