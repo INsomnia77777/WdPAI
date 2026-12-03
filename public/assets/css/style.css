@@ -16,7 +16,7 @@
     --font-brand: 'JejuHallasan', 'Jeju Hallasan', cursive;
     --radius-sm: 4px;
     --radius-md: 8px;
-    --container-max: 1220px;
+    --container-max: 1360px;
 }
 
 *,
@@ -25,6 +25,10 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+html {
+    font-size: 17px;
 }
 
 body {
@@ -60,6 +64,7 @@ button {
 .main-header {
     position: relative;
     overflow: hidden;
+    width: 100%;
     padding: 16px 32px;
     border-bottom: 2px solid var(--accent-pink);
 }
@@ -120,7 +125,7 @@ button {
     border-radius: var(--radius-sm);
     font-family: var(--font-brand);
     font-weight: 400;
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     color: var(--text-dark);
     border: 1px solid transparent;
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -184,16 +189,15 @@ button {
 }
 
 .dropdown-toggle {
-    background: var(--bg-glass);
+    background: transparent;
     border: none;
-    border-radius: var(--radius-sm);
     color: var(--text-dark);
-    font-size: 0.9rem;
-    padding: 4px 6px;
+    font-size: 0.95rem;
+    padding: 4px;
 }
 
 .dropdown-toggle:hover {
-    background-color: var(--accent-pink-soft);
+    color: var(--accent-pink);
 }
 
 .page-content {
@@ -240,8 +244,8 @@ button {
 }
 
 .hero-graphic {
-    width: 118px;
-    height: 110px;
+    width: 120px;
+    height: 112px;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
     padding: 12px;
@@ -270,11 +274,11 @@ button {
 }
 
 .page-content > .split-section:nth-child(2) {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.1fr 0.9fr;
 }
 
 .page-content > .split-section:nth-child(3) {
-    grid-template-columns: 1.3fr 0.7fr;
+    grid-template-columns: 1.25fr 0.75fr;
 }
 
 .media-placeholder {
@@ -324,7 +328,7 @@ button {
 
 .info-card p {
     color: var(--text-dark);
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     line-height: 1.65;
 }
 
@@ -339,8 +343,8 @@ button {
 }
 
 .author-avatar-placeholder img {
-    width: 290px;
-    height: 290px;
+    width: 295px;
+    height: 295px;
     border-radius: 50%;
     object-fit: cover;
     background-color: var(--accent-blue);
@@ -359,6 +363,7 @@ button {
 .main-footer {
     position: relative;
     overflow: hidden;
+    width: 100%;
     padding: 20px 32px;
     border-top: 2px solid var(--accent-pink);
 }
@@ -426,6 +431,402 @@ button {
     border: 2px solid var(--bg-glass);
 }
 
+.tricks-hero {
+    padding: 20px 28px;
+}
+
+.tricks-hero .eyebrow-text {
+    margin-bottom: 10px;
+}
+
+.tricks-hero .subtitle-text {
+    margin-top: 10px;
+}
+
+.tricks-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.search-input-wrapper {
+    flex: 1;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toolbar-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    color: var(--text-dark);
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-input:focus {
+    outline: none;
+}
+
+.search-input-wrapper:focus-within {
+    outline: 3px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+.shortcut-badge {
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}
+
+.sort-btn {
+    background-color: var(--bg-card);
+    color: var(--text-dark);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sort-btn:hover {
+    background-color: var(--accent-pink-soft);
+    transform: translateY(-1px);
+}
+
+.tricks-layout {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.tricks-sidebar {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-sm);
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.progress-btn {
+    background-color: var(--bg-primary);
+    color: var(--text-light);
+    padding: 11px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.progress-btn:hover {
+    background-color: var(--accent-pink);
+    transform: translateY(-1px);
+}
+
+.sidebar-brand-title {
+    font-family: var(--font-brand);
+    color: var(--accent-pink);
+    font-size: 1.5rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+.discipline-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.discipline-btn {
+    width: 100%;
+    background-color: var(--bg-primary);
+    color: var(--text-light);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.discipline-btn:hover,
+.discipline-btn.active {
+    background-color: #162256;
+    border-color: var(--accent-pink);
+}
+
+.discipline-btn .count {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-group h3 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--accent-pink);
+    border-radius: 3px;
+    background-color: transparent;
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+    background-color: var(--accent-pink);
+}
+
+.checkbox-label input[type="checkbox"]:checked::before {
+    content: "✓";
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.tricks-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tricks-grid-frame {
+    border: 1px solid rgba(220, 224, 242, 0.45);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.tricks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.trick-card {
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trick-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.trick-card-media {
+    position: relative;
+    padding: 26px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(14, 22, 61, 0.12);
+}
+
+.trick-image-link img {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+}
+
+.bookmark-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-pink-soft);
+    background-color: #fff2f8;
+    color: var(--accent-pink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.bookmark-btn:hover {
+    background-color: var(--accent-pink-soft);
+}
+
+.trick-card-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.trick-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+}
+
+.trick-discipline {
+    color: var(--accent-pink);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.trick-difficulty {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.trick-title {
+    font-family: var(--font-display);
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.trick-title a:hover {
+    color: var(--accent-pink);
+}
+
+.trick-card-footer {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.status-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--text-dark);
+}
+
+.status-mastered {
+    background-color: var(--accent-pink-soft);
+}
+
+.status-learning {
+    background-color: var(--accent-blue);
+}
+
+.status-unlearned {
+    background-color: #e6e8f0;
+}
+
+.card-expand-link {
+    color: var(--text-muted);
+    font-size: 1rem;
+    padding: 2px 4px;
+}
+
+.card-expand-link:hover {
+    color: var(--accent-pink);
+}
+
+.tricks-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.pagination-info {
+    color: var(--text-light);
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-btn {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.page-btn:hover,
+.page-btn.active {
+    background-color: var(--accent-pink-soft);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 960px) {
+    .tricks-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .tricks-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
     .main-header,
     .main-footer {
@@ -488,5 +889,16 @@ button {
         flex-wrap: wrap;
         justify-content: center;
         gap: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .tricks-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tricks-grid {
+        grid-template-columns: 1fr;
     }
 }
