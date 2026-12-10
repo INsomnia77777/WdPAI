@@ -1,67 +1,45 @@
 <?php require_once __DIR__ . '/layout/header.php'; ?>
 
-<?php
-$trickName = $name ?? ($trick['name'] ?? 'Cross');
-$trickDiscipline = $discipline ?? ($trick['discipline'] ?? 'Slalom');
-$trickDifficulty = $difficulty ?? ($trick['difficulty'] ?? 'Beginner');
-$trickTagline = $tagline ?? 'Build your slalom foundations, one cone at a time.';
-$trickDescription = $description ?? 'Cross is a forward slalom move: your skates cross and uncross as you weave around a line of cones.';
-$trickStatus = $status ?? 'Mastered';
-
-$tutorials = $recommendedTutorials ?? [
-    ['number' => '01', 'title' => 'Title - author', 'url' => 'https://www.youtube.com/watch=example'],
-    ['number' => '02', 'title' => 'Title - author', 'url' => 'https://www.youtube.com/watch=example'],
-    ['number' => '03', 'title' => 'Title - author', 'url' => 'https://www.youtube.com/watch=example'],
-    ['number' => '04', 'title' => 'Title - author', 'url' => 'https://www.youtube.com/watch=example'],
-];
-
-$relatedTricks = [
-    ['id' => 2, 'discipline' => 'SLALOM', 'difficulty' => 'Intermediate', 'name' => 'Powerslide', 'status' => 'Learning', 'statusClass' => 'status-learning'],
-    ['id' => 3, 'discipline' => 'SLALOM', 'difficulty' => 'Intermediate', 'name' => 'Soul grind', 'status' => 'Unlearned', 'statusClass' => 'status-unlearned'],
-];
-?>
-
 <section class="hero-card trick-detail-hero">
     <div class="hero-text">
         <a href="/tricks" class="back-link">← Back to tricks</a>
-        <p class="eyebrow-text"><?= htmlspecialchars(strtoupper($trickDiscipline . ' / ' . $trickDifficulty)) ?></p>
-        <h1><?= htmlspecialchars($trickName) ?></h1>
-        <p class="subtitle-text"><?= htmlspecialchars($trickTagline) ?></p>
+        <p class="eyebrow-text"><?= htmlspecialchars(strtoupper($trick->getDiscipline() . ' / ' . $trick->getDifficulty())) ?></p>
+        <h1><?= htmlspecialchars($trick->getName()) ?></h1>
+        <p class="subtitle-text">Build your skating foundations, one move at a time.</p>
     </div>
-    <div class="hero-status-box">
-        <span class="hero-status-badge">✓ <?= htmlspecialchars($trickStatus) ?></span>
-    </div>
+
+    <span class="hero-status-badge"><?= htmlspecialchars($trick->getStatus()) ?></span>
 </section>
 
 <section class="trick-overview-grid">
     <div class="trick-detail-media">
-        <img src="/assets/images/home-community.png" alt="<?= htmlspecialchars($trickName) ?>">
+        <img src="/assets/images/home-community.png" alt="<?= htmlspecialchars($trick->getName()) ?>">
     </div>
 
     <article class="info-card trick-about-card">
         <h2>About this trick</h2>
-        <p class="trick-description"><?= htmlspecialchars($trickDescription) ?></p>
+        <p class="trick-description"><?= htmlspecialchars($trick->getDescription()) ?></p>
 
         <div class="trick-specs">
             <div class="spec-item">
                 <span class="spec-label">DISCIPLINE</span>
-                <strong class="spec-value"><?= htmlspecialchars(ucfirst(strtolower($trickDiscipline))) ?></strong>
+                <strong class="spec-value"><?= htmlspecialchars($trick->getDiscipline()) ?></strong>
             </div>
             <div class="spec-item">
                 <span class="spec-label">DIFFICULTY</span>
-                <strong class="spec-value"><?= htmlspecialchars(ucfirst(strtolower($trickDifficulty))) ?></strong>
+                <strong class="spec-value"><?= htmlspecialchars($trick->getDifficulty()) ?></strong>
             </div>
         </div>
 
         <div class="trick-progress-block">
             <span class="spec-label">MY PROGRESS</span>
-            <div class="progress-pills" role="group" aria-label="Trick mastery status">
-                <button type="button" class="progress-pill">Unlearned</button>
-                <button type="button" class="progress-pill">Learning</button>
-                <button type="button" class="progress-pill">Learning</button>
-                <button type="button" class="progress-pill active">Mastered</button>
+            <div class="progress-pills">
+                <?php foreach (['Unlearned', 'Learning', 'Mastered'] as $pillStatus): ?>
+                    <span class="progress-pill <?= strtolower($trick->getStatus()) === strtolower($pillStatus) ? 'active' : '' ?>">
+                        <?= htmlspecialchars($pillStatus) ?>
+                    </span>
+                <?php endforeach; ?>
             </div>
-            <p class="progress-caption">You have this trick in your repertoire.</p>
         </div>
     </article>
 </section>
@@ -70,9 +48,9 @@ $relatedTricks = [
     <article class="info-card tutorials-card">
         <h2>Recommended tutorials:</h2>
         <div class="tutorials-scroll-list">
-            <?php foreach ($tutorials as $tutorial): ?>
+            <?php foreach ($trick->getTutorials() as $index => $tutorial): ?>
                 <div class="tutorial-item">
-                    <span class="tutorial-number"><?= htmlspecialchars($tutorial['number']) ?></span>
+                    <span class="tutorial-number"><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span>
                     <div class="tutorial-info">
                         <strong><?= htmlspecialchars($tutorial['title']) ?></strong>
                         <a href="<?= htmlspecialchars($tutorial['url']) ?>" target="_blank" rel="noopener noreferrer">
@@ -85,15 +63,11 @@ $relatedTricks = [
     </article>
 
     <article class="info-card tips-card">
-        <h2>Before you start</h2>
-        <p>Feel comfortable gliding forward, turning and stopping before trying the cone line.</p>
-
-        <h2 class="tips-subheading">Keep in mind</h2>
+        <h2>Keep in mind</h2>
         <ul class="tips-list">
-            <li>Look ahead, not down at your skates.</li>
-            <li>Keep your knees soft and your upper body calm.</li>
-            <li>Practice both crossing directions.</li>
-            <li>Wear protective gear and start slowly.</li>
+            <?php foreach ($trick->getTips() as $tip): ?>
+                <li><?= htmlspecialchars($tip) ?></li>
+            <?php endforeach; ?>
         </ul>
     </article>
 </section>
@@ -109,31 +83,26 @@ $relatedTricks = [
     </div>
 
     <div class="explore-more-cards">
-        <?php foreach ($relatedTricks as $item): ?>
+        <?php foreach ($relatedTricks as $related): ?>
             <article class="trick-card">
                 <div class="trick-card-media">
-                    <button type="button" class="bookmark-btn" aria-label="Bookmark <?= htmlspecialchars($item['name']) ?>">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                        </svg>
-                    </button>
-                    <a href="/tricks/<?= (int) $item['id'] ?>" class="trick-image-link">
-                        <img src="/assets/images/home-community.png" alt="<?= htmlspecialchars($item['name']) ?>">
+                    <a href="/tricks/<?= $related->getId() ?>" class="trick-image-link">
+                        <img src="/assets/images/home-community.png" alt="<?= htmlspecialchars($related->getName()) ?>">
                     </a>
                 </div>
                 <div class="trick-card-body">
                     <div class="trick-meta">
-                        <span class="trick-discipline"><?= htmlspecialchars($item['discipline']) ?></span>
-                        <span class="trick-difficulty"><?= htmlspecialchars($item['difficulty']) ?></span>
+                        <span class="trick-discipline"><?= htmlspecialchars(strtoupper($related->getDiscipline())) ?></span>
+                        <span class="trick-difficulty"><?= htmlspecialchars($related->getDifficulty()) ?></span>
                     </div>
                     <h3 class="trick-title">
-                        <a href="/tricks/<?= (int) $item['id'] ?>"><?= htmlspecialchars($item['name']) ?></a>
+                        <a href="/tricks/<?= $related->getId() ?>"><?= htmlspecialchars($related->getName()) ?></a>
                     </h3>
                     <div class="trick-card-footer">
-                        <span class="status-badge <?= htmlspecialchars($item['statusClass']) ?>">
-                            ✓ <?= htmlspecialchars($item['status']) ?>
+                        <span class="status-badge <?= htmlspecialchars($related->getStatusCssClass()) ?>">
+                            <?= htmlspecialchars($related->getStatus()) ?>
                         </span>
-                        <a href="/tricks/<?= (int) $item['id'] ?>" class="card-expand-link" aria-label="View details">⌄</a>
+                        <a href="/tricks/<?= $related->getId() ?>" class="card-expand-link">⌄</a>
                     </div>
                 </div>
             </article>

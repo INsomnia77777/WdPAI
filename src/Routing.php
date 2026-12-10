@@ -15,6 +15,14 @@ final class Routing
         ];
     }
 
+    public function post(string $path, string $controller, string $action): void
+    {
+        $this->routes['POST'][$path] = [
+            'controller' => $controller,
+            'action' => $action
+        ];
+    }
+
     public function dispatch(string $method, string $uri): bool
     {
         $path = parse_url($uri, PHP_URL_PATH) ?: '/';

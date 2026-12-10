@@ -1,62 +1,7 @@
 <?php require_once __DIR__ . '/layout/header.php'; ?>
 
 <?php
-$spots = $spotList ?? [
-    [
-        'name' => 'Bercy Skatepark',
-        'location' => '12th arrondissement · 1.2 km',
-        'rating' => '4.8',
-        'reviews' => 124,
-        'disciplines' => 'Aggressive · Freeride',
-        'status' => 'Open now',
-        'active' => true,
-    ],
-    [
-        'name' => 'Place de la Bastille',
-        'location' => '11th arrondissement · 2.4 km',
-        'rating' => '4.6',
-        'reviews' => 86,
-        'disciplines' => 'Slalom · Freeride',
-        'status' => 'Open now',
-        'active' => false,
-    ],
-    [
-        'name' => 'Quai de la Gare',
-        'location' => '13th arrondissement · 1.8 km',
-        'rating' => '4.7',
-        'reviews' => 62,
-        'disciplines' => 'Freeride · Slalom',
-        'status' => 'Open now',
-        'active' => false,
-    ],
-    [
-        'name' => 'Espace glisse de Paris',
-        'location' => '18th arrondissement · 6.1 km',
-        'rating' => '4.9',
-        'reviews' => 203,
-        'disciplines' => 'Aggressive',
-        'status' => 'Open now',
-        'active' => false,
-    ],
-    [
-        'name' => 'Trocadéro Esplanade',
-        'location' => '16th arrondissement · 5.4 km',
-        'rating' => '4.8',
-        'reviews' => 178,
-        'disciplines' => 'Slalom · Freeride',
-        'status' => 'Open now',
-        'active' => false,
-    ],
-    [
-        'name' => 'Place de la République',
-        'location' => '3rd arrondissement · 3.1 km',
-        'rating' => '4.5',
-        'reviews' => 94,
-        'disciplines' => 'Freeride · Aggressive',
-        'status' => 'Open now',
-        'active' => false,
-    ],
-];
+$activeSpot = $spots[0] ?? null;
 ?>
 
 <section class="hero-card spotfinder-hero">
@@ -65,165 +10,189 @@ $spots = $spotList ?? [
         <h1>SpotFinder</h1>
         <p class="subtitle-text">From your neighborhood ledge to your next favorite place to roll.</p>
     </div>
-    <a href="#add-spot" class="add-spot-btn">+ Add a spot</a>
+    <a href="#add-spot-section" class="add-spot-btn">+ Add a spot</a>
 </section>
 
-<section class="spotfinder-toolbar" aria-label="Search and filter spots">
+<?php if (!empty($addedSuccess)): ?>
+    <div class="info-card" role="status" style="border: 2px solid var(--color-accent);">
+        <p style="font-weight: 700; text-align: center;">
+            ✓ New skating spot has been added and saved!
+        </p>
+    </div>
+<?php endif; ?>
+
+<form method="get" action="/spotfinder" class="spotfinder-toolbar">
     <div class="spotfinder-filters-row">
         <div class="location-search-box">
-            <svg class="toolbar-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" class="location-input" value="Paris, France" aria-label="Search location">
-            <button type="button" class="clear-location-btn" aria-label="Clear location">×</button>
+            <input
+                type="text"
+                name="city"
+                class="location-input"
+                value="<?= htmlspecialchars($cityQuery ?? '') ?>"
+                placeholder="Search city, district or spot..."
+                aria-label="Search spot location"
+            >
+            <?php if (!empty($cityQuery)): ?>
+                <a href="/spotfinder" class="clear-location-btn" aria-label="Clear search">×</a>
+            <?php endif; ?>
         </div>
-
-        <div class="spot-chip-group" role="group" aria-label="Discipline filters">
-            <button type="button" class="spot-chip active">All disciplines</button>
-            <button type="button" class="spot-chip">Slalom</button>
-            <button type="button" class="spot-chip">Freeride</button>
-            <button type="button" class="spot-chip">Aggressive</button>
-        </div>
-
-        <span class="toolbar-divider" aria-hidden="true"></span>
 
         <div class="spot-chip-group">
-            <button type="button" class="spot-chip">☆ 4+ rating</button>
-            <button type="button" class="spot-chip">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <line x1="4" y1="6" x2="20" y2="6"></line>
-                    <line x1="4" y1="12" x2="20" y2="12"></line>
-                    <line x1="4" y1="18" x2="20" y2="18"></line>
-                    <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
-                    <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
-                    <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
-                </svg>
-                <span>More filters</span>
-            </button>
+            <?php foreach (['all' => 'All disciplines', 'Slalom' => 'Slalom', 'Freeride' => 'Freeride', 'Aggressive' => 'Aggressive'] as $val => $label): ?>
+                <button
+                    type="submit"
+                    name="discipline"
+                    value="<?= htmlspecialchars($val) ?>"
+                    class="spot-chip <?= strtolower($activeDiscipline ?? 'all') === strtolower($val) ? 'active' : '' ?>"
+                >
+                    <?= htmlspecialchars($label) ?>
+                </button>
+            <?php endforeach; ?>
         </div>
     </div>
-
-    <a href="#saved-spots" class="saved-spots-link">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-        </svg>
-        <span>Saved spots</span>
-    </a>
-</section>
+</form>
 
 <div class="spotfinder-layout">
-    <aside class="spots-list-column" aria-label="Nearby skating spots">
+    <aside class="spots-list-column" aria-label="Spots list">
         <div class="spots-list-header">
-            <strong>24 spots around Paris</strong>
-            <button type="button" class="spots-sort-trigger">Nearest first ↓</button>
+            <span><?= count($spots) ?> spots found</span>
         </div>
 
         <div class="spots-cards-stack">
-            <?php foreach ($spots as $spot): ?>
-                <article class="spot-list-card <?= $spot['active'] ? 'active' : '' ?>">
-                    <div class="spot-thumb">
-                        <img src="/assets/images/home-community.png" alt="<?= htmlspecialchars($spot['name']) ?>">
-                    </div>
-                    <div class="spot-card-content">
-                        <h3><?= htmlspecialchars($spot['name']) ?></h3>
-                        <p class="spot-location"><?= htmlspecialchars($spot['location']) ?></p>
-                        <p class="spot-rating">
-                            <span class="star-icon">★</span>
-                            <strong><?= htmlspecialchars($spot['rating']) ?></strong>
-                            <span>(<?= (int) $spot['reviews'] ?> ratings)</span>
-                        </p>
-                        <div class="spot-card-bottom">
-                            <span class="spot-disciplines"><?= htmlspecialchars($spot['disciplines']) ?></span>
-                            <span class="spot-open-status"><?= htmlspecialchars($spot['status']) ?></span>
-                        </div>
-                    </div>
-                </article>
-            <?php endforeach; ?>
-
-            <a href="#add-spot" class="hidden-gem-card">
-                <span class="gem-pin-icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <line x1="12" y1="7" x2="12" y2="13"></line>
-                        <line x1="9" y1="10" x2="15" y2="10"></line>
-                    </svg>
-                </span>
-                <div>
-                    <strong>Know a hidden gem?</strong>
-                    <p>Put your local spot on the map. →</p>
+            <?php if ($spots === []): ?>
+                <div class="info-card">
+                    <p>No spots matched your search criteria.</p>
                 </div>
-            </a>
+            <?php else: ?>
+                <?php foreach ($spots as $index => $spot): ?>
+                    <article class="spot-list-card <?= $index === 0 ? 'active' : '' ?>">
+                        <div class="spot-thumb">
+                            <img src="/assets/images/home-community.png" alt="<?= htmlspecialchars($spot->getName()) ?>">
+                        </div>
+                        <div class="spot-card-content">
+                            <h3><?= htmlspecialchars($spot->getName()) ?></h3>
+                            <p class="spot-location"><?= htmlspecialchars($spot->getLocation()) ?></p>
+                            <p class="spot-rating">
+                                <span class="star-icon">★</span> <?= number_format($spot->getRating(), 1) ?> (<?= $spot->getReviewsCount() ?> ratings)
+                            </p>
+                            <div class="spot-card-bottom">
+                                <span class="spot-disciplines"><?= htmlspecialchars($spot->getDisciplines()) ?></span>
+                                <span class="spot-open-status"><?= $spot->isOpen() ? 'Open now' : 'Closed' ?></span>
+                            </div>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
+
+        <a href="#add-spot-section" class="hidden-gem-card">
+            <span class="gem-pin-icon" aria-hidden="true">📍</span>
+            <div>
+                <strong>Know a hidden gem?</strong>
+                <p>Add your local spot using the form below.</p>
+            </div>
+        </a>
     </aside>
 
-    <section class="spotfinder-map-area" aria-label="Skate spots map preview">
+    <section class="spotfinder-map-area" aria-label="Spot preview">
         <div class="map-placeholder-media">
-            <img src="/assets/images/home-community.png" alt="Default map placeholder">
+            <img src="/assets/images/home-community.png" alt="Map preview placeholder">
         </div>
 
-        <button type="button" class="map-search-area-btn">↻ Search this area</button>
-
-        <div class="map-zoom-controls" aria-label="Map zoom controls">
-            <button type="button" class="map-ctrl-btn" aria-label="Zoom in">+</button>
-            <button type="button" class="map-ctrl-btn" aria-label="Zoom out">−</button>
-            <button type="button" class="map-ctrl-btn map-locate-btn" aria-label="Center on my location">⌖</button>
-        </div>
-
-        <button type="button" class="map-pin" style="top: 23%; left: 26%;">📍 4.6</button>
-        <button type="button" class="map-pin" style="top: 10%; left: 81%;">📍 4.5</button>
-        <button type="button" class="map-pin active" style="top: 36%; left: 68%;">📍 4.8</button>
-        <button type="button" class="map-pin" style="top: 68%; left: 34%;">📍 4.7</button>
-        <button type="button" class="map-pin" style="top: 76%; left: 11%;">📍 4.4</button>
-
-        <span class="map-user-pulse" style="top: 37%; left: 52%;" aria-hidden="true"></span>
-
-        <div class="map-scale-bar">
-            <span>Map data © OpenStreetMap</span>
-            <span class="scale-line"></span>
-            <span>500 m</span>
-        </div>
-
-        <article class="map-spot-preview">
-            <div class="preview-media">
-                <img src="/assets/images/home-community.png" alt="Bercy Skatepark">
-            </div>
-            <div class="preview-body">
-                <div class="preview-header">
-                    <h3>Bercy Skatepark</h3>
-                    <button type="button" class="preview-bookmark-btn" aria-label="Save Bercy Skatepark">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                        </svg>
-                    </button>
+        <?php if ($activeSpot !== null): ?>
+            <article class="map-spot-preview">
+                <div class="preview-media">
+                    <img src="/assets/images/home-community.png" alt="<?= htmlspecialchars($activeSpot->getName()) ?>">
                 </div>
-                <p class="preview-rating">
-                    <span class="star-icon">★</span>
-                    <strong>4.8</strong>
-                    <span>(124 ratings) · 1.2 km away</span>
-                </p>
-                <p class="preview-description">
-                    Ledges, rails, and room to roll. A local favorite under the Bercy metro line.
-                </p>
-                <p class="preview-tags">
-                    <span class="status-dot">●</span> Open now · Free · Outdoor · Concrete
-                </p>
-                <div class="preview-actions">
-                    <a href="#view-spot" class="preview-primary-btn">↗ View spot</a>
-                    <button type="button" class="preview-secondary-btn">☆ Rate spot</button>
+                <div class="preview-body">
+                    <div class="preview-header">
+                        <h3><?= htmlspecialchars($activeSpot->getName()) ?></h3>
+                    </div>
+                    <p class="preview-rating">
+                        ★ <?= number_format($activeSpot->getRating(), 1) ?> (<?= $activeSpot->getReviewsCount() ?> ratings) · <?= htmlspecialchars($activeSpot->getLocation()) ?>
+                    </p>
+                    <p class="preview-description"><?= htmlspecialchars($activeSpot->getDescription()) ?></p>
+                    <p class="preview-tags">
+                        <span class="status-dot">●</span> <?= $activeSpot->isOpen() ? 'Open now' : 'Closed' ?> · <?= htmlspecialchars($activeSpot->getDisciplines()) ?>
+                    </p>
                 </div>
-            </div>
-        </article>
+            </article>
+        <?php endif; ?>
     </section>
 </div>
 
-<div class="spotfinder-bottom-bar">
-    <span>Built by skaters, for skaters. 1,248 spots and counting.</span>
-    <div class="view-mode-switch">
-        <a href="#map" class="active">🗺 Map view</a>
-        <span>/</span>
-        <a href="#list">List view</a>
-    </div>
-</div>
+<section id="add-spot-section" class="full-width-section">
+    <article class="info-card">
+        <h2>Add a new skating spot</h2>
+        <hr class="accent-divider">
+
+        <form method="post" action="/spotfinder/add" style="display: grid; gap: 16px; max-width: 680px; margin: 0 auto;">
+            <div>
+                <label for="spot-name" style="display:block; font-weight:700; margin-bottom:6px;">Spot name *</label>
+                <input
+                    id="spot-name"
+                    type="text"
+                    name="name"
+                    value="<?= htmlspecialchars($old['name'] ?? '') ?>"
+                    placeholder="e.g. Jordan Park Skateplaza"
+                    style="width:100%; padding:10px 12px; border-radius:4px; border:1px solid var(--color-border-strong); background:var(--color-surface-soft); color:var(--color-text);"
+                >
+                <?php if (isset($errors['name'])): ?>
+                    <p style="color:#be123c; font-size:0.82rem; margin-top:4px;"><?= htmlspecialchars($errors['name']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <div>
+                <label for="spot-location" style="display:block; font-weight:700; margin-bottom:6px;">Location / District *</label>
+                <input
+                    id="spot-location"
+                    type="text"
+                    name="location"
+                    value="<?= htmlspecialchars($old['location'] ?? '') ?>"
+                    placeholder="e.g. Kraków, Centrum · 1.5 km"
+                    style="width:100%; padding:10px 12px; border-radius:4px; border:1px solid var(--color-border-strong); background:var(--color-surface-soft); color:var(--color-text);"
+                >
+                <?php if (isset($errors['location'])): ?>
+                    <p style="color:#be123c; font-size:0.82rem; margin-top:4px;"><?= htmlspecialchars($errors['location']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <div>
+                <label for="spot-disciplines" style="display:block; font-weight:700; margin-bottom:6px;">Best for discipline *</label>
+                <select
+                    id="spot-disciplines"
+                    name="disciplines"
+                    style="width:100%; padding:10px 12px; border-radius:4px; border:1px solid var(--color-border-strong); background:var(--color-surface-soft); color:var(--color-text);"
+                >
+                    <option value="">-- Select discipline --</option>
+                    <?php foreach (['Slalom', 'Freeride', 'Aggressive', 'Slalom · Freeride', 'Aggressive · Freeride'] as $opt): ?>
+                        <option value="<?= htmlspecialchars($opt) ?>" <?= ($old['disciplines'] ?? '') === $opt ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($opt) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <?php if (isset($errors['disciplines'])): ?>
+                    <p style="color:#be123c; font-size:0.82rem; margin-top:4px;"><?= htmlspecialchars($errors['disciplines']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <div>
+                <label for="spot-description" style="display:block; font-weight:700; margin-bottom:6px;">Surface &amp; obstacle details *</label>
+                <textarea
+                    id="spot-description"
+                    name="description"
+                    rows="3"
+                    placeholder="Describe surface quality, ledges, rails, lighting..."
+                    style="width:100%; padding:10px 12px; border-radius:4px; border:1px solid var(--color-border-strong); background:var(--color-surface-soft); color:var(--color-text);"
+                ><?= htmlspecialchars($old['description'] ?? '') ?></textarea>
+                <?php if (isset($errors['description'])): ?>
+                    <p style="color:#be123c; font-size:0.82rem; margin-top:4px;"><?= htmlspecialchars($errors['description']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <button type="submit" class="progress-btn" style="border:none;">Save skating spot</button>
+        </form>
+    </article>
+</section>
 
 <?php require_once __DIR__ . '/layout/footer.php'; ?>
