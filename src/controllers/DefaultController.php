@@ -12,20 +12,6 @@ final class DefaultController extends AppController
         ]);
     }
 
-    public function spotfinder(): void
-    {
-        $this->render('spotfinder', [
-            'pageTitle' => 'SpotFinder - BladeCrew'
-        ]);
-    }
-
-    public function groups(): void
-    {
-        $this->render('groups', [
-            'pageTitle' => 'Groups - BladeCrew'
-        ]);
-    }
-
     public function notFound(): void
     {
         http_response_code(404);

@@ -26,7 +26,7 @@ RUN apk add --no-cache \
         bcmath \
         pgsql \
         pdo_pgsql \
-    && pecl install xdebug \
+    && CFLAGS="-O0 -g" pecl install xdebug-3.4.2 \
     && docker-php-ext-enable xdebug \
     && apk del .build-deps
 
@@ -35,6 +35,7 @@ RUN { \
       echo 'upload_max_filesize = 512M'; \
       echo 'post_max_size = 512M'; \
       echo 'max_file_uploads = 20'; \
+      echo 'opcache.jit=0'; \
     } > /usr/local/etc/php/conf.d/mealplanner.ini
 
 COPY . .

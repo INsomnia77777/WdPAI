@@ -1,43 +1,7 @@
 <?php require_once __DIR__ . '/layout/header.php'; ?>
 
 <?php
-$groups =$userGroups ?? [
-    [
-        'initials' => 'SF',
-        'name' => 'Slalom foundations',
-        'meta' => '12 students · Private',
-        'badge' => '4 new',
-        'active' => true,
-    ],
-    [
-        'initials' => 'FF',
-        'name' => 'Friday freeride',
-        'meta' => '10 students · Private',
-        'badge' => '2 new',
-        'active' => false,
-    ],
-    [
-        'initials' => 'PP',
-        'name' => 'Park progression',
-        'meta' => '6 students · Private',
-        'badge' => '',
-        'active' => false,
-    ],
-    [
-        'initials' => 'NC',
-        'name' => 'Night city cruise',
-        'meta' => '15 students · Private',
-        'badge' => '1 new',
-        'active' => false,
-    ],
-    [
-        'initials' => 'BS',
-        'name' => 'Beginner balance',
-        'meta' => '8 students · Private',
-        'badge' => '',
-        'active' => false,
-    ],
-];
+$nextSession = $activeGroup->getNextSession();
 
 $approvals = [
     [
@@ -91,7 +55,7 @@ $crewProgress = [
             </svg>
         </div>
         <div>
-            <strong>3 private groups</strong>
+            <strong><?= count($groups) ?> private groups</strong>
             <span>28 students</span>
         </div>
     </article>
@@ -133,23 +97,23 @@ $crewProgress = [
         </div>
 
         <div class="your-groups-list">
-            <?php foreach ($groups as$group): ?>
-                <article class="group-selector-card <?= $group['active'] ? 'active' : '' ?>">
+            <?php foreach ($groups as $group): ?>
+                <a href="/groups?group=<?= $group->getId() ?>" class="group-selector-card <?= $group->getId() === $activeGroup->getId() ? 'active' : '' ?>">
                     <div class="group-selector-top">
-                        <span class="group-initials-box"><?= htmlspecialchars($group['initials']) ?></span>
+                        <span class="group-initials-box"><?= htmlspecialchars($group->getInitials()) ?></span>
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                         </svg>
                     </div>
-                    <h3><?= htmlspecialchars($group['name']) ?></h3>
+                    <h3><?= htmlspecialchars($group->getName()) ?></h3>
                     <div class="group-selector-bottom">
-                        <span><?= htmlspecialchars($group['meta']) ?></span>
-                        <?php if ($group['badge'] !== ''): ?>
-                            <strong class="group-new-badge"><?= htmlspecialchars($group['badge']) ?></strong>
+                        <span><?= $group->getStudentsCount() ?> students · Private</span>
+                        <?php if ($group->getBadge() !== ''): ?>
+                            <strong class="group-new-badge"><?= htmlspecialchars($group->getBadge()) ?></strong>
                         <?php endif; ?>
                     </div>
-                </article>
+                </a>
             <?php endforeach; ?>
         </div>
 
@@ -177,13 +141,13 @@ $crewProgress = [
     <section class="group-chat-panel" aria-label="Active group workspace">
         <header class="chat-panel-header">
             <div>
-                <h2>Slalom foundations</h2>
+                <h2><?= htmlspecialchars($activeGroup->getName()) ?></h2>
                 <p class="chat-group-meta">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
-                    <span>Private group · 12 students · 8 online</span>
+                    <span>Private group · <?= $activeGroup->getStudentsCount() ?> students · <?= $activeGroup->getOnlineCount() ?> online</span>
                 </p>
             </div>
             <button type="button" class="invite-member-btn">
@@ -200,7 +164,7 @@ $crewProgress = [
         <nav class="group-tabs-nav" aria-label="Group sections">
             <a href="#chat" class="group-tab active">
                 <span>Chat</span>
-                <span class="tab-badge">4</span>
+                <span class="tab-badge"><?= count($activeGroup->getMessages()) ?></span>
             </a>
             <a href="#students" class="group-tab">Students</a>
             <a href="#sessions" class="group-tab">Sessions</a>
@@ -212,7 +176,7 @@ $crewProgress = [
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
             </svg>
-            <span>Pinned: Bring your cones &amp; protective gear to every session.</span>
+            <span><?= htmlspecialchars($activeGroup->getPinnedNote()) ?></span>
         </div>
 
         <article class="next-session-card">
@@ -223,68 +187,60 @@ $crewProgress = [
 
             <div class="next-session-main">
                 <div class="session-date-badge">
-                    <span class="session-month">NOV</span>
-                    <strong class="session-day">03</strong>
+                    <span class="session-month"><?= htmlspecialchars($nextSession['month']) ?></span>
+                    <strong class="session-day"><?= htmlspecialchars($nextSession['day']) ?></strong>
                 </div>
                 <div>
-                    <h3>Find your flow: cross &amp; Nelson</h3>
-                    <p>18:00–19:30 · Place de la Bastille</p>
+                    <h3><?= htmlspecialchars($nextSession['title']) ?></h3>
+                    <p><?= htmlspecialchars($nextSession['timeLocation']) ?></p>
                 </div>
             </div>
 
             <div class="next-session-footer">
-                <span>9 going · 2 maybe · 1 awaiting reply</span>
+                <span><?= htmlspecialchars($nextSession['rsvp']) ?></span>
                 <a href="#manage-session" class="manage-session-link">✎ Manage session</a>
             </div>
         </article>
 
-        <div class="chat-date-separator">TODAY, NOVEMBER 3</div>
+        <div class="chat-date-separator">TODAY</div>
 
         <div class="chat-messages-feed">
-            <article class="chat-message-row">
-                <span class="chat-avatar">AK</span>
-                <div class="chat-message-body">
-                    <div class="chat-message-meta">
-                        <strong>Alex Kim</strong>
-                        <span class="instructor-tag">INSTRUCTOR</span>
-                        <time>10:24</time>
+            <?php foreach ($activeGroup->getMessages() as $msg): ?>
+                <article class="chat-message-row">
+                    <span class="chat-avatar"><?= htmlspecialchars($msg['initials']) ?></span>
+                    <div class="chat-message-body">
+                        <div class="chat-message-meta">
+                            <strong><?= htmlspecialchars($msg['author']) ?></strong>
+                            <?php if ($msg['role'] !== ''): ?>
+                                <span class="instructor-tag"><?= htmlspecialchars($msg['role']) ?></span>
+                            <?php endif; ?>
+                            <time><?= htmlspecialchars($msg['time']) ?></time>
+                        </div>
+                        <p><?= htmlspecialchars($msg['text']) ?></p>
                     </div>
-                    <p>Crew! Tonight we're linking the cross into a Nelson. Come warmed up — we'll start with a few balance drills. 🛼</p>
-                </div>
-            </article>
-
-            <article class="chat-message-row">
-                <span class="chat-avatar">MC</span>
-                <div class="chat-message-body">
-                    <div class="chat-message-meta">
-                        <strong>Maya Chen</strong>
-                        <time>10:31</time>
-                    </div>
-                    <p>Can't wait! Just uploaded my cross video for review. Finally got a clean run through all 10 cones 🙌</p>
-                </div>
-            </article>
-
-            <article class="chat-message-row">
-                <span class="chat-avatar">LM</span>
-                <div class="chat-message-body">
-                    <div class="chat-message-meta">
-                        <strong>Leo Martin</strong>
-                        <time>10:34</time>
-                    </div>
-                    <p>Nice one Maya! I'll bring the extra cones tonight.</p>
-                </div>
-            </article>
+                </article>
+            <?php endforeach; ?>
         </div>
 
-        <p class="typing-indicator">••• Sofia is typing</p>
+        <?php if (!empty($messageError)): ?>
+            <p style="color:#be123c; font-size:0.8rem; font-weight:600;"><?= htmlspecialchars($messageError) ?></p>
+        <?php endif; ?>
 
-        <form class="chat-composer" action="#send" method="post">
+        <form class="chat-composer" action="/groups/message" method="post">
+            <input type="hidden" name="group_id" value="<?= $activeGroup->getId() ?>">
             <button type="button" class="composer-icon-btn" aria-label="Attach file">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
                 </svg>
             </button>
-            <input type="text" class="composer-input" placeholder="Message Slalom foundations..." aria-label="Message Slalom foundations">
+            <input
+                type="text"
+                name="message"
+                class="composer-input"
+                value="<?= htmlspecialchars($oldMessage ?? '') ?>"
+                placeholder="Message <?= htmlspecialchars($activeGroup->getName()) ?>..."
+                aria-label="Message <?= htmlspecialchars($activeGroup->getName()) ?>"
+            >
             <button type="button" class="composer-icon-btn" aria-label="Insert emoji">☺</button>
             <button type="submit" class="composer-send-btn" aria-label="Send message">↑</button>
         </form>
@@ -302,7 +258,7 @@ $crewProgress = [
         </p>
 
         <div class="approvals-stack">
-            <?php foreach ($approvals as$approval): ?>
+            <?php foreach ($approvals as $approval): ?>
                 <article class="approval-card">
                     <div class="approval-card-header">
                         <div class="approval-student-info">
@@ -345,7 +301,7 @@ $crewProgress = [
             </div>
 
             <div class="crew-bars-list">
-                <?php foreach ($crewProgress as$member): ?>
+                <?php foreach ($crewProgress as $member): ?>
                     <div class="crew-member-row">
                         <span class="mini-avatar"><?= htmlspecialchars($member['initials']) ?></span>
                         <div class="crew-member-progress">
